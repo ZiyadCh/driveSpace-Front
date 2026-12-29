@@ -24,5 +24,9 @@ export class ListTraject implements OnInit {
 
   ngOnInit(): void {
     this.http.get('http://localhost:8081/api/message', { responseType: 'text' })
+      .subscribe({
+        next: text => this.message.set(text),
+        error: err => console.error(err)
+      });
   }
 }
