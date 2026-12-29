@@ -1,5 +1,6 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Fetch } from '../fetch';
 
 
 interface Trajet {
@@ -19,14 +20,14 @@ interface Trajet {
 
 
 export class ListTraject implements OnInit {
-  private http = inject(HttpClient);
+  private fetch = inject(Fetch);
   message = signal('');
 
   ngOnInit(): void {
-    this.http.get('http://localhost:8081/api/message', { responseType: 'text' })
+    this.fetch.getMessage()
       .subscribe({
         next: text => this.message.set(text),
         error: err => console.error(err)
-      });
+      })
   }
 }
