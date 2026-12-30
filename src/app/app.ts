@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Header } from './header/header';
-import { ListTraject } from './list-traject/list-traject';
+import { Header } from './components/header/header';
+import { ListTraject } from './components/list-traject/list-traject';
 
 @Component({
   imports: [RouterOutlet, Header, ListTraject],
