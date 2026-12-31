@@ -3,7 +3,7 @@ export interface Vehicule {
   plateNumber: string;
   brand: string;
   model: string;
-  color?: string;
+  color: string;
   capacity: number;
   conductorId: number;
 }
