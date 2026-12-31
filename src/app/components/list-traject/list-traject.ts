@@ -1,10 +1,10 @@
-import { DatePipe } from '@angular/common';
+import { DatePipe, UpperCasePipe } from '@angular/common';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { Trip } from '../../models/trip.model';
 import { TripService } from '../../services/trip.service';
 
 @Component({
-  imports: [DatePipe],
+  imports: [DatePipe, UpperCasePipe],
   selector: 'app-list-traject',
   styleUrl: './list-traject.css',
   templateUrl: './list-traject.html',
@@ -12,19 +12,17 @@ import { TripService } from '../../services/trip.service';
 export class ListTraject implements OnInit {
   private tripService = inject(TripService);
   trips = signal<Trip[]>([]);
-  loading = signal(true);
   error = signal(false);
 
   ngOnInit(): void {
+    UpperCasePipe
     this.tripService.getTrips().subscribe({
       next: (trips) => {
         this.trips.set(trips);
-        this.loading.set(false);
       },
       error: (err) => {
         console.error(err);
         this.error.set(true);
-        this.loading.set(false);
       },
     });
   }

@@ -4,10 +4,8 @@
     <label for="toCity">To:</label>
   </div>
 
-  @if (loading()) {
-    <p class="text-gray-300">Loading trips...</p>
-  } @else if (error()) {
-    <p class="text-red-400">Unable to load trips.</p>
+  @if (error()) {
+    <p class="text-red-400">error</p>
   } @else if (trips().length === 0) {
     <p class="text-gray-300">No trips available.</p>
   } @else {
