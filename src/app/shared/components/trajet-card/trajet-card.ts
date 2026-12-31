@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, input } from '@angular/core';
+import { Component, input, signal } from '@angular/core';
 import { Trajet } from '../../../core/models/trajet.model';
 
 @Component({
@@ -23,4 +23,11 @@ export class TrajetCard {
         return 'bg-gray-600/40 text-gray-300';
     }
   }
+
+  detailOn = signal(false);
+
+  toggleDetails(): void {
+    this.detailOn.update(d => !d);
+  }
+
 }

@@ -1,9 +1,9 @@
 <article class="bg-gray-800 text-white rounded-2xl p-5 shadow-lg flex flex-col gap-3 h-full">
   <div class="flex items-start justify-between gap-3">
     <h2 class="text-xl font-bold">
-      {{ trajet().departureCity }} <span class="text-indigo-400">&rarr;</span> {{ trajet().arrivalCity }}
+      {{ trajet().departureCity }} -> {{ trajet().arrivalCity }}
     </h2>
-    <span class="text-xs font-semibold px-2 py-1 rounded-full whitespace-nowrap" [class]="statusBadge(trajet().status)">
+    <span class="text-xs font-semibold px-2 py-1 rounded-full " [class]="statusBadge(trajet().status)">
       {{ trajet().status }}
     </span>
   </div>
@@ -13,7 +13,10 @@
     <p>Offered seats: {{ trajet().offeredSeats }}</p>
   </div>
 
-  @if (trajet().stopPoints?.length) {
+  <button class="bg-gray-500 rounded-2xl" (click)="toggleDetails()" >{{ !detailOn() ? 'voir plus' : 'voir moins' }}</button>
+
+  <div [class.hidden]="!detailOn()"  >
+  @if (trajet().stopPoints.length) {
     <ul class="border-t border-gray-700 pt-3 space-y-1 text-xs text-gray-400">
       @for (stop of trajet().stopPoints; track stop.id) {
         <li class="flex justify-between gap-2">
@@ -23,4 +26,5 @@
       }
     </ul>
   }
+  </div>
 </article>
