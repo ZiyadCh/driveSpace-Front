@@ -13,15 +13,19 @@
     <p>Offered seats: {{ trajet().offeredSeats }}</p>
   </div>
 
-  <button class="bg-gray-500 rounded-2xl" (click)="toggleDetails()" >{{ !detailOn() ? 'voir plus' : 'voir moins' }}</button>
+  <button class="bg-gray-500 rounded-2xl" (click)="toggleDetails()" >{{ !detailOn() ? 'see more' : 'see less' }}</button>
 
   <div [class.hidden]="!detailOn()"  >
+
+    <p>Vehicle: {{ trajet().vehicle }}</p>
+    <p>Conductor: {{ trajet().conductor }}</p>
+
   @if (trajet().stopPoints.length) {
     <ul class="border-t border-gray-700 pt-3 space-y-1 text-xs text-gray-400">
       @for (stop of trajet().stopPoints; track stop.id) {
         <li class="flex justify-between gap-2">
-          <span>{{ stop.city }} ({{ stop.passageTime }})</span>
-          <span>{{ stop.priceFromDeparture }} MAD</span>
+          {{ stop.city }} ({{ stop.passageTime }})
+          {{ stop.priceFromDeparture }} MAD
         </li>
       }
     </ul>
