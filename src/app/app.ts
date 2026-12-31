@@ -1,10 +1,10 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Header } from './components/header/header';
-import { ListTraject } from './components/list-traject/list-traject';
+import { Header } from './shared/components/header/header';
+import { TrajetList } from './shared/components/trajet-list/trajet-list';
 
 @Component({
-  imports: [RouterOutlet, Header, ListTraject],
+  imports: [RouterOutlet, Header, TrajetList],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

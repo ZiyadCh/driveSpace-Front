@@ -1,59 +1,65 @@
 # DriveSpaceFront
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.2.
+Frontend Angular standalone de la plateforme de covoiturage multi-étapes **DriveSpace**.
 
-## Development server
-
-To start a local development server, run:
+## Installation
 
 ```bash
-ng serve
+npm install
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Lancement
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+1. Démarrer l'API backend sur `http://localhost:8081` (endpoint utilisé : `GET /api/trip`).
+2. Lancer le serveur de développement :
 
 ```bash
-ng generate component component-name
+npm run start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+L'application est disponible sur `http://localhost:4200/`. Les appels `/api` sont redirigés vers `http://localhost:8081` via `proxy.conf.json`.
+
+## Build
 
 ```bash
-ng generate --help
+npm run build
 ```
 
-## Building
-
-To build the project run:
+## Tests
 
 ```bash
-ng build
+npm run test
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Structure du projet
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
+```
+src/
+├── app/
+│   ├── core/
+│   │   ├── models/          # Trajet, PointArret, Conducteur, Vehicule
+│   │   └── services/        # TrajetService
+│   ├── features/
+│   │   └── trajets/
+│   │       └── pipes/       # trajet-status.pipe.ts
+│   ├── shared/
+│   │   ├── components/      # header, trajet-list, trajet-card, trajet-filter, trajet-detail
+│   │   └── pipes/
+│   ├── app.ts / app.html / app.config.ts / app.routes.ts
+├── environments/
+│   └── environment.ts       # URL de l'API
+├── styles.css
+└── main.ts
+proxy.conf.json              # Proxy de développement /api
+angular.json
+package.json
 ```
 
-## Running end-to-end tests
+## Choix techniques
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- **Angular standalone** : pas de `NgModule`, les dépendances sont importées directement dans chaque composant.
+- **Signals** (`signal`, `computed`, `model`) pour l'état local (trajets, filtres, sélection, prix).
+- **Services injectables** (`inject()`) pour les appels HTTP et la logique d'accès aux données.
+- **HttpClient + Observable** pour consommer l'API REST.
+- **Tailwind CSS** pour un rendu responsive (mobile-first).
+- **Proxy de développement** pour éviter les problèmes de CORS et garder une URL relative `/api`.
